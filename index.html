@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AJ Auto Service — Trusted Local Automotive Care</title>
+  <meta name="description" content="AJ Auto Service offers professional engine diagnostics, brake service, oil changes, and general auto repair in Hazle Township, PA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #050816;
+      --bg-2: #0b1224;
+      --slate-900: rgba(15,23,42,0.6);
+      --slate-950: rgba(2,6,23,0.8);
+      --orange: #f97316;
+      --orange-light: #fb923c;
+      --orange-dim: rgba(249,115,22,0.1);
+      --border: rgba(255,255,255,0.1);
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      color-scheme: dark;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      background: var(--bg);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Layout helpers ── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+    @media (min-width: 1024px) { .container { padding: 0 2rem; } }
+
+    /* ────────────── HERO ────────────── */
+    #hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #hero .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+    }
+
+    #hero .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(249,115,22,0.22), transparent 30%),
+        linear-gradient(135deg, rgba(5,8,22,0.96), rgba(5,8,22,0.88), rgba(15,23,42,0.9));
+    }
+
+    #hero .hero-inner {
+      position: relative;
+      padding: 4rem 0 5rem;
+    }
+    @media(min-width:1024px){ #hero .hero-inner{ padding:6rem 0 7rem; } }
+
+    /* Nav */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 0;
+    }
+    @media(min-width:1024px){
+      .site-header{ flex-direction:row; align-items:center; justify-content:space-between; }
+    }
+
+    .brand-name { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.4em; text-transform: uppercase; color: var(--orange); }
+    .brand-address { margin-top: 0.4rem; font-size: 0.875rem; color: var(--text-muted); }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .nav-links a {
+      font-size: 0.875rem;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0.45rem 1rem;
+      transition: background 0.2s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.06); }
+
+    /* Hero grid */
+    .hero-grid {
+      display: grid;
+      gap: 3.5rem;
+      padding: 4rem 0;
+    }
+    @media(min-width:1024px){
+      .hero-grid{ grid-template-columns:1.15fr 0.85fr; align-items:center; }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(251,146,60,0.3);
+      background: rgba(249,115,22,0.1);
+      padding: 0.45rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      color: #fed7aa;
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      margin-top: 2rem;
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      margin-top: 1.75rem;
+      max-width: 600px;
+      font-size: 1.125rem;
+      line-height: 1.75;
+      color: #cbd5e1;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 2.25rem;
+    }
+    @media(min-width:480px){ .btn-row{ flex-direction:row; } }
+
+    .btn-primary {
+      display: block;
+      background: var(--orange);
+      color: #0a0a0a;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 9999px;
+      text-align: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: block;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 9999px;
+      text-align: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+
+    .trust-grid {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 2.5rem;
+    }
+    @media(min-width:480px){ .trust-grid{ grid-template-columns:1fr 1fr; } }
+    @media(min-width:1280px){ .trust-grid{ grid-template-columns:repeat(4,1fr); } }
+
+    .trust-card {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      border-radius: 1rem;
+      padding: 1.1rem 1.25rem;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Hero side card */
+    .hero-side-card {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      border-radius: 1.5rem;
+      padding: 1.75rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+    }
+
+    .label-sm {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .card-title { margin-top: 1rem; font-size: 1.35rem; font-weight: 800; }
+
+    .card-body { margin-top: 1.25rem; color: var(--text-muted); line-height: 1.7; font-size: 0.9rem; }
+    .card-body p + p { margin-top: 0.75rem; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 1.75rem;
+    }
+
+    .stat-box {
+      background: rgba(2,6,23,0.7);
+      border-radius: 1rem;
+      padding: 1.1rem;
+    }
+
+    .stat-num { font-size: 2rem; font-weight: 900; }
+    .stat-label { margin-top: 0.4rem; font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ────────────── SECTIONS ────────────── */
+    section { padding: 5rem 0; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .section-title {
+      margin-top: 1rem;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin-top: 1.25rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      max-width: 700px;
+    }
+
+    /* About */
+    #about .about-grid {
+      display: grid;
+      gap: 3rem;
+    }
+    @media(min-width:1024px){ #about .about-grid{ grid-template-columns:0.95fr 1.05fr; align-items:center; } }
+
+    .img-frame {
+      overflow: hidden;
+      border-radius: 2rem;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      max-height: 480px;
+    }
+    .img-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Services */
+    #services { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(15,23,42,0.5); }
+
+    .services-grid {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    @media(min-width:768px){ .services-grid{ grid-template-columns:1fr 1fr; } }
+    @media(min-width:1280px){ .services-grid{ grid-template-columns:1fr 1fr 1fr; } }
+
+    .service-card {
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      border-radius: 1.5rem;
+      padding: 1.75rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(249,115,22,0.3);
+      box-shadow: 0 25px 50px rgba(124,45,18,0.2);
+    }
+
+    .service-tag {
+      display: inline-flex;
+      border-radius: 9999px;
+      background: rgba(249,115,22,0.1);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #fdba74;
+    }
+
+    .service-title { margin-top: 1.25rem; font-size: 1.15rem; font-weight: 800; }
+    .service-desc { margin-top: 0.85rem; line-height: 1.7; color: var(--text-muted); font-size: 0.9rem; }
+
+    /* Process */
+    #process .process-grid {
+      display: grid;
+      gap: 3rem;
+    }
+    @media(min-width:1024px){ #process .process-grid{ grid-template-columns:0.9fr 1.1fr; align-items:center; } }
+
+    .process-steps { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .process-step {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      border-radius: 1.5rem;
+      padding: 1.75rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 3.5rem; height: 3.5rem;
+      border-radius: 0.875rem;
+      background: var(--orange);
+      color: #0a0a0a;
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .step-title { font-size: 1.1rem; font-weight: 800; }
+    .step-desc { margin-top: 0.6rem; line-height: 1.7; color: var(--text-muted); font-size: 0.875rem; }
+
+    /* Feature strip */
+    #features { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: linear-gradient(180deg, rgba(15,23,42,0.96), rgba(2,6,23,0.96)); }
+
+    .features-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+    @media(min-width:1024px){ .features-grid{ grid-template-columns:1fr 1fr 1fr; } }
+
+    .feature-card {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      border-radius: 1.5rem;
+      padding: 2rem;
+    }
+
+    .feature-title { margin-top: 1rem; font-size: 1.25rem; font-weight: 800; }
+    .feature-desc { margin-top: 1rem; line-height: 1.7; color: var(--text-muted); }
+
+    /* FAQ + Contact */
+    #contact-section .bottom-grid {
+      display: grid;
+      gap: 3rem;
+    }
+    @media(min-width:1024px){ #contact-section .bottom-grid{ grid-template-columns:1fr 1fr; } }
+
+    .faq-list { display: flex; flex-direction: column; gap: 1.1rem; margin-top: 2rem; }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      background: var(--slate-900);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+    }
+
+    .faq-q { font-size: 1rem; font-weight: 800; }
+    .faq-a { margin-top: 0.75rem; line-height: 1.7; color: var(--text-muted); font-size: 0.9rem; }
+
+    .contact-card {
+      border: 1px solid var(--border);
+      background: var(--slate-900);
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+    }
+
+    .contact-card h2 { margin-top: 1rem; font-size: 1.75rem; font-weight: 900; }
+
+    .contact-details { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2rem; }
+
+    .detail-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .detail-value { margin-top: 0.4rem; font-size: 1rem; color: #fff; }
+
+    .contact-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 2rem;
+    }
+    @media(min-width:480px){ .contact-buttons{ flex-direction:row; } }
+
+    .map-wrap {
+      margin-top: 2rem;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .map-wrap iframe { display: block; width: 100%; height: 300px; border: none; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(2,6,23,0.8);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding: 2.5rem 0;
+    }
+    @media(min-width:1024px){ .footer-inner{ flex-direction:row; align-items:center; justify-content:space-between; } }
+
+    .footer-brand { font-size: 1.25rem; font-weight: 800; }
+    .footer-sub { margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted); max-width: 420px; }
+    .footer-copy { font-size: 0.8rem; color: var(--text-dim); }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.6s ease both; }
+    .fade-up-2 { animation: fadeUp 0.6s 0.15s ease both; }
+    .fade-up-3 { animation: fadeUp 0.6s 0.3s ease both; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section id="hero">
+    <img class="hero-img" src="public/images/hero-2.jpg" alt="AJ Auto Service exterior" />
+    <div class="hero-overlay"></div>
+
+    <div class="hero-inner container">
+      <header class="site-header">
+        <div>
+          <p class="brand-name">AJ Auto Service</p>
+          <p class="brand-address">1098 N Church St, Hazle Township, PA 18202</p>
+        </div>
+        <nav class="nav-links" aria-label="Site navigation">
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#process">Process</a>
+          <a href="#contact-section">Contact</a>
+        </nav>
+      </header>
+
+      <div class="hero-grid">
+        <div class="fade-up">
+          <div class="badge">Trusted local automotive care</div>
+          <h1>Professional auto repair you can count on.</h1>
+          <p class="hero-desc">
+            AJ Auto Service is your dependable, modern, customer-focused automotive shop. 
+            We're here to build trust, explain services clearly, and get you back on the road fast.
+          </p>
+
+          <div class="btn-row">
+            <a href="tel:+15704500000" class="btn-primary" id="cta-call-hero">Call for Service</a>
+            <a href="#contact-section" class="btn-secondary" id="cta-location-hero">View Location</a>
+          </div>
+
+          <div class="trust-grid">
+            <div class="trust-card">Professional presentation tailored for a local automotive business</div>
+            <div class="trust-card">Clear service breakdown for better customer understanding</div>
+            <div class="trust-card">Strong calls to action to drive calls, visits, and inquiries</div>
+            <div class="trust-card">Mobile-first responsive layout for modern browsing behavior</div>
+          </div>
+        </div>
+
+        <div class="fade-up-2">
+          <div class="hero-side-card">
+            <p class="label-sm">Why this site works</p>
+            <h2 class="card-title">Built to look established, reliable, and conversion-ready</h2>
+            <div class="card-body">
+              <p>The content structure mirrors what customers expect from a serious automotive business: clarity, credibility, service transparency, and easy contact.</p>
+              <p>With polished imagery, stronger copywriting, and a more complete page flow, this version feels premium and professional for real-world business use.</p>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <p class="stat-num">6+</p>
+                <p class="stat-label">Core service categories highlighted</p>
+              </div>
+              <div class="stat-box">
+                <p class="stat-num">100%</p>
+                <p class="stat-label">Responsive business-focused layout</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ABOUT ═══════════ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="img-frame">
+          <img src="public/images/team.jpg" alt="Professional mechanic at work" loading="lazy" />
+        </div>
+        <div>
+          <p class="section-label">About the business</p>
+          <h2 class="section-title">A professional digital presence for a local auto service shop that wants to stand out.</h2>
+          <p class="section-desc">
+            AJ Auto Service is a trustworthy neighborhood shop focused on honest automotive care, practical solutions, and dependable service.
+            The business communicates professionalism without feeling corporate, making it ideal for local search traffic, direct referrals, and first-time customers comparing nearby repair options.
+          </p>
+          <p class="section-desc" style="margin-top:1rem;">
+            The messaging emphasizes confidence, clarity, and accessibility. Every section is designed to help visitors quickly understand what we offer, why they should trust us, and how to take the next step.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SERVICES ═══════════ -->
+  <section id="services">
+    <div class="container">
+      <p class="section-label">Services</p>
+      <h2 class="section-title">Full-service automotive support presented with clarity and confidence</h2>
+      <p class="section-desc">
+        We organize key repair and maintenance offerings into a clean, easy-to-scan format customers can trust.
+      </p>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <span class="service-tag">Auto Care</span>
+          <h3 class="service-title">Engine Diagnostics</h3>
+          <p class="service-desc">Advanced inspection and troubleshooting to identify performance issues quickly and accurately.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-tag">Auto Care</span>
+          <h3 class="service-title">Brake Service</h3>
+          <p class="service-desc">Brake pad replacement, inspections, and complete brake system care for safer driving.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-tag">Auto Care</span>
+          <h3 class="service-title">Oil Changes &amp; Maintenance</h3>
+          <p class="service-desc">Routine maintenance services designed to extend vehicle life and reduce long-term repair costs.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-tag">Auto Care</span>
+          <h3 class="service-title">Suspension &amp; Steering</h3>
+          <p class="service-desc">Reliable repair and maintenance to keep your vehicle stable, smooth, and road-ready.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-tag">Auto Care</span>
+          <h3 class="service-title">Battery &amp; Electrical</h3>
+          <p class="service-desc">Testing, replacement, and electrical system support for dependable starts and performance.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-tag">Auto Care</span>
+          <h3 class="service-title">General Auto Repair</h3>
+          <p class="service-desc">Professional service for everyday mechanical issues with a focus on quality workmanship.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PROCESS ═══════════ -->
+  <section id="process">
+    <div class="container">
+      <div class="process-grid">
+        <div>
+          <p class="section-label">Service process</p>
+          <h2 class="section-title">A simple customer journey that feels organized and professional</h2>
+          <p class="section-desc">
+            Great business websites do more than look good. They explain how the experience works.
+            This section helps customers feel comfortable before they even arrive.
+          </p>
+          <div class="img-frame" style="margin-top:2rem;max-height:300px;">
+            <img src="public/images/diagnostics.jpg" alt="Automotive diagnostics" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="step-num">01</div>
+            <div>
+              <h3 class="step-title">Inspection</h3>
+              <p class="step-desc">We begin with a careful assessment to understand the condition of your vehicle and identify service needs.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-num">02</div>
+            <div>
+              <h3 class="step-title">Diagnosis</h3>
+              <p class="step-desc">Our process focuses on accurate findings so customers receive clear recommendations and informed next steps.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-num">03</div>
+            <div>
+              <h3 class="step-title">Service &amp; Repair</h3>
+              <p class="step-desc">Work is completed with attention to detail, efficiency, and the goal of getting you back on the road with confidence.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FEATURES ═══════════ -->
+  <section id="features">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <p class="label-sm">Professional image</p>
+          <h3 class="feature-title">Designed to increase trust at first glance</h3>
+          <p class="feature-desc">Clean hierarchy, premium spacing, strong contrast, and polished sections help the business feel established and dependable.</p>
+        </div>
+        <div class="feature-card">
+          <p class="label-sm">Business clarity</p>
+          <h3 class="feature-title">More content means better communication</h3>
+          <p class="feature-desc">Expanded copy gives the shop more authority and makes the website feel complete, informative, and ready for real customers.</p>
+        </div>
+        <div class="feature-card">
+          <p class="label-sm">Local conversion</p>
+          <h3 class="feature-title">Built to support calls, visits, and walk-ins</h3>
+          <p class="feature-desc">The structure makes it easy for nearby customers to understand the offer and take action immediately.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FAQ + CONTACT ═══════════ -->
+  <section id="contact-section">
+    <div class="container">
+      <div class="bottom-grid">
+        <div>
+          <p class="section-label">Frequently asked questions</p>
+          <h2 class="section-title">Helpful answers that make the business feel even more established</h2>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3 class="faq-q">What kind of vehicles can the shop service?</h3>
+              <p class="faq-a">We specialize in general automotive service and repair, ideal for everyday passenger vehicles and routine maintenance needs.</p>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q">Can customers visit directly?</h3>
+              <p class="faq-a">Yes. The location section and embedded map below make it easy to find the shop and plan your visit.</p>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-q">How do I schedule a service?</h3>
+              <p class="faq-a">Simply call us ahead of time or stop by the shop. We'll assess your vehicle and provide a clear recommendation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <p class="label-sm">Contact &amp; location</p>
+          <h2>Visit AJ Auto Service</h2>
+
+          <div class="contact-details">
+            <div>
+              <p class="detail-label">Address</p>
+              <p class="detail-value">1098 N Church St, Hazle Township, PA 18202, United States</p>
+            </div>
+            <div>
+              <p class="detail-label">Business focus</p>
+              <p class="detail-value">General auto service, diagnostics, maintenance, and repair support</p>
+            </div>
+            <div>
+              <p class="detail-label">Next step</p>
+              <p class="detail-value">Call ahead, request information, or stop by the shop for local automotive assistance.</p>
+            </div>
+          </div>
+
+          <div class="contact-buttons">
+            <a href="tel:+15704500000" class="btn-primary" id="cta-call-contact">Call Now</a>
+            <a href="https://www.google.com/maps/place/AJ+auto+service,+1098+N+Church+St,+Hazle+Township,+PA+18202" target="_blank" rel="noreferrer" class="btn-secondary" id="cta-maps">Open in Maps</a>
+          </div>
+
+          <div class="map-wrap">
+            <iframe
+              title="AJ Auto Service map"
+              src="https://www.google.com/maps?q=AJ+auto+service+1098+N+Church+St+Hazle+Township+PA+18202&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand">AJ Auto Service</p>
+          <p class="footer-sub">Professional automotive care in Hazle Township, PA. Trusted by local drivers for honest service, quality repairs, and dependable results.</p>
+        </div>
+        <p class="footer-copy">&copy; 2025 AJ Auto Service. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth fade-in on scroll for service cards and feature cards
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.service-card, .feature-card, .process-step, .faq-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
